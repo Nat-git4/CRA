@@ -1,0 +1,108 @@
+/* grid-contenedor-contenido */
+
+@supports(display: grid ) {
+
+  .grid-contenedor-contenido {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: "seleccion-modulo"
+                         "navegacion-modulos"
+                         "seleccion-categoria-documentos"
+                         "navegacion-categorias-documentos";
+    /* Incluye: seleccion-modulo, navegacion-modulos, seleccion-categoria-documentos y navegacion-categorias-documentos */
+  }
+
+  .seleccion-modulo {
+    grid-area: seleccion-modulo;
+  }
+
+  .navegacion-modulos {
+    grid-area: navegacion-modulos;
+  }
+
+  .seleccion-categoria-documentos {
+    grid-area: seleccion-categoria-documentos;
+  }
+
+  .navegacion-categorias-documentos {
+    grid-area: navegacion-categorias-documentos;
+  }
+}
+
+/* -> grid-contenedor-contenido */
+
+
+/* grid-contenedor-navegacion-modulos */
+
+@supports(display: grid ) {
+
+  .grid-contenedor-navegacion-modulos {
+    display: grid;
+    grid-gap: 30px;
+    grid-template-columns: minmax(100px, 270px);
+    grid-auto-flow: row;
+  }
+
+  @media screen and (min-width: 768px) {
+
+    .grid-contenedor-navegacion-modulos {
+      grid-template-columns: repeat(2, minmax(100px, 270px));
+    }
+  }
+
+  @media screen and (min-width: 992px) {
+
+    .grid-contenedor-navegacion-modulos {
+      grid-template-columns: repeat(3, minmax(100px, 270px));
+    }
+  }
+
+  @media screen and (min-width: 1280px) {
+
+    .grid-contenedor-navegacion-modulos {
+      grid-template-columns: repeat(4, minmax(100px, 270px));
+    }
+  }
+
+}
+
+/* -> grid-contenedor-navegacion-modulos */
+
+
+/* grid-contenedor-modulo */
+
+@supports(display: grid ) {
+
+  .grid-contenedor-modulo {
+    display: grid;
+    grid-gap: 13px;
+    grid-template-columns: 1fr;
+    grid-template-areas: "imagen-modulo"
+                         "titulo-modulo"
+                         "ver-mas";
+  }
+  
+  @media screen and (min-width: 300px) {
+  .imagen-modulo,
+  .titulo-modulo,
+  .ver-mas{
+    grid-template-columns: minmax(150px, 280px);
+  }
+}
+
+  .imagen-modulo {
+    grid-area: imagen-modulo;
+  }
+
+  .titulo-modulo {
+    grid-area: titulo-modulo;
+  }
+
+  .ver-mas {
+    grid-area: ver-mas;
+  }
+
+}
+
+/* -> grid-contenedor-modulo */
+
